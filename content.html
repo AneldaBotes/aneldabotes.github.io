@@ -117,11 +117,27 @@
       <p class="bar-label c-lilac">SCALE OF EVERYTHING // DEEP ZOOM SCAN</p>
     </div>
 
+    <!---Daybook launcher: a desk calendar showing today's date--->
+    <div class="panel panel-launch panel-daybook">
+      <div class="launch-bay">
+        <a class="daybook-tile" href="https://aneldabotes.com/daybook/" target="_blank" rel="noopener" aria-label="Open Daybook, my day planner, in a new tab">
+          <span class="db-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="db-page" aria-hidden="true">
+            <span class="db-month" id="dbMonth">---</span>
+            <span class="db-day" id="dbDay">--</span>
+            <span class="db-week" id="dbWeek">---</span>
+          </span>
+          <span class="db-page db-flip" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="scan-range">TODAY &rarr; PLANNED</p>
+      <p class="bar-label c-pink">DAYBOOK // OPENS IN NEW TAB</p>
+    </div>
+
     <div class="panel panel-incoming c-teal">
       <h2>INCOMING</h2>
       <p class="status-line">NEW TRANSMISSIONS<span class="caret">_</span></p>
       <ul class="pending">
-        <li><span class="dot"></span>SLOT 03 &mdash; AWAITING SIGNAL</li>
         <li><span class="dot"></span>SLOT 04 &mdash; AWAITING SIGNAL</li>
         <li><span class="dot"></span>SLOT 05 &mdash; AWAITING SIGNAL</li>
       </ul>
@@ -266,6 +282,26 @@
       if (overlay) { overlay.remove(); overlay = null; }
       link.style.visibility = '';
     });
+  })();
+</script>
+<script>
+  // Daybook tile: show today's date in Ho Chi Minh City time
+  (function () {
+    function part(opts) {
+      return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Ho_Chi_Minh' }, opts))
+        .format(new Date()).toUpperCase();
+    }
+    var m = document.getElementById('dbMonth'),
+        d = document.getElementById('dbDay'),
+        w = document.getElementById('dbWeek');
+    if (!m) return;
+    function fill() {
+      m.textContent = part({ month: 'short' });
+      d.textContent = part({ day: 'numeric' });
+      w.textContent = part({ weekday: 'long' });
+    }
+    fill();
+    setInterval(fill, 60000); // flips over at midnight if the page is left open
   })();
 </script>
 <script src="content.js"></script>

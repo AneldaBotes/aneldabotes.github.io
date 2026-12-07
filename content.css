@@ -266,7 +266,7 @@ body.deck-page {
   gap: 14px;
 }
 .row-mid    { grid-template-columns: 1fr 1.6fr 1fr; }
-.row-bottom { grid-template-columns: 1fr 1fr 1.2fr; }
+.row-bottom { grid-template-columns: 1fr 1fr 1fr 1.2fr; }
 
 .panel {
   position: relative;
@@ -471,8 +471,8 @@ body.deck-page {
 /* ---------- tablets + phones ---------- */
 
 @media (max-width: 900px) {
-  .row-mid,
-  .row-bottom { grid-template-columns: 1fr 1fr; }
+  .row-mid { grid-template-columns: 1fr 1fr; }
+  .row-bottom { grid-template-columns: 1fr 1fr 1fr; }
   .panel-font { grid-column: 1 / -1; order: -1; }
   .panel-incoming { grid-column: 1 / -1; }
 }
@@ -839,6 +839,141 @@ body.deck-page::after {
     repeating-linear-gradient(90deg, rgba(0, 240, 255, 0.12) 0 1px, transparent 1px 24px);
 }
 .deck .scan-range { text-shadow: 0 0 8px rgba(141, 124, 196, 0.9); }
+
+/* =========================================================
+   Daybook launch tile: a little neon desk calendar
+   ========================================================= */
+
+.panel-daybook {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 14px rgba(255, 43, 214, 0.4), inset 0 0 30px rgba(255, 43, 214, 0.08);
+}
+
+.daybook-tile {
+  position: relative;
+  display: block;
+  width: 130px;
+  height: 150px;
+  z-index: 1;
+  perspective: 500px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* soft pink halo, brighter when hovered */
+.daybook-tile::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 30px;
+  background: radial-gradient(circle, rgba(255, 43, 214, 0.35) 40%, rgba(255, 43, 214, 0) 70%);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.daybook-tile:hover::before,
+.daybook-tile:focus-visible::before { opacity: 1; }
+.daybook-tile:focus-visible { outline: 3px solid var(--neon-pink); outline-offset: 6px; border-radius: 16px; }
+
+/* the calendar page */
+.db-page {
+  position: absolute;
+  inset: 14px 0 0;
+  display: grid;
+  grid-template-rows: 40px 1fr auto;
+  overflow: hidden;
+  background: #07060f;
+  border: 3px solid var(--neon-pink);
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 26px rgba(255, 43, 214, 0.3), inset 0 0 24px rgba(0, 0, 0, 0.8);
+}
+
+/* scanlines on the page */
+.db-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+}
+
+.db-month {
+  display: grid;
+  place-items: center;
+  font-family: 'Antonio', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding-top: 10px;
+  color: var(--deck-bg);
+  background: var(--neon-pink);
+}
+
+.db-day {
+  display: grid;
+  place-items: center;
+  font-family: 'Antonio', sans-serif;
+  font-size: 3.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffd1f2;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--neon-pink), 0 0 26px var(--neon-pink);
+}
+
+.db-week {
+  padding: 0 0 8px;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 6px var(--neon-cyan);
+}
+
+/* binder rings across the top */
+.db-rings {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+}
+.db-rings i {
+  width: 10px;
+  height: 26px;
+  border: 3px solid var(--neon-cyan);
+  border-radius: 6px;
+  background: #07060f;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+}
+
+/* the "torn-off" page that flips away on hover */
+.db-flip {
+  z-index: 2;
+  display: block;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 18px, rgba(255, 43, 214, 0.25) 18px 19px),
+    #120a1c;
+  transform-origin: top center;
+  opacity: 0;
+  pointer-events: none;
+}
+.daybook-tile:hover .db-flip,
+.daybook-tile:focus-visible .db-flip {
+  animation: page-turn 1.3s ease-in infinite;
+}
+@keyframes page-turn {
+  0%   { opacity: 1; transform: rotateX(0deg); }
+  70%  { opacity: 0.9; }
+  100% { opacity: 0; transform: rotateX(-170deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daybook-tile:hover .db-flip,
+  .daybook-tile:focus-visible .db-flip { animation: none; }
+}
 
 /* taskbar: amber neon edge */
 .deck-page .taskbar { box-shadow: 0 -2px 14px rgba(57, 255, 20, 0.45); }

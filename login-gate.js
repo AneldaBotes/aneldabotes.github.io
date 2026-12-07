@@ -270,12 +270,17 @@
       'C:\\> replacing all wallpapers with cats',
       'C:\\> uploading embarrassing selfies',
       'C:\\> installing 47 toolbars',
+      'C:\\> setting ringtone to crazy frog',
+      'C:\\> deleting all your saved passwords',
       'C:\\> notifying your mother',
       'C:\\> virus deployed successfully'
     ];
-    var p = 0, li = 0;
+    var p = 0, li = 0, stall = 0;
     var timer = setInterval(function () {
-      p += Math.floor(Math.random() * 6) + 2;
+      // dramatic pause: freeze at 99% for a moment before finishing
+      if (p === 99 && stall < 10) { stall++; return; }
+      p += Math.floor(Math.random() * 3) + 1;
+      if (p >= 99 && stall === 0) p = 99;
       if (p > 100) p = 100;
       fill.style.width = p + '%';
       pct.textContent = p + '%';
@@ -297,9 +302,9 @@
           var again = v.querySelector('.lg-v-again');
           again.focus();
           again.addEventListener('click', function () { v.remove(); if (onDone) onDone(); });
-        }, 900);
+        }, 1400);
       }
-    }, 110);
+    }, 170);
   }
 
   function unlock(screen, win) {

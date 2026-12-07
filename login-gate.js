@@ -35,7 +35,7 @@
     background-color: #000099;
     background-image:
       radial-gradient(#ffffff 1px, transparent 1.5px),
-      radial-gradient(#00ffff 1px, transparent 1.5px),
+      radial-gradient(#ff6fd8 1px, transparent 1.5px),
       radial-gradient(#ff1ab3 1px, transparent 1.5px);
     background-size: 120px 120px, 190px 190px, 260px 260px;
     background-position: 0 0, 40px 70px, 130px 20px;
@@ -126,7 +126,7 @@
   .lg-v-skull { font-size: 64px; line-height: 1; animation: lg-blink .5s steps(1) infinite; }
   .lg-v-head {
     font-family: "Press Start 2P", VT323, monospace; font-size: clamp(16px, 4vw, 26px);
-    margin: 14px 0 10px; text-shadow: 3px 0 #00ffff, -3px 0 #ff1ab3;
+    margin: 14px 0 10px; text-shadow: 3px 0 #ffffff, -3px 0 #ff1ab3;
     animation: lg-jitter .15s infinite;
   }
   .lg-v-sub { font-size: 26px; color: #fff; margin-bottom: 18px; line-height: 1.2; }

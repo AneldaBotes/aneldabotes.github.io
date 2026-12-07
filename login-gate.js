@@ -14,7 +14,6 @@
   /* ---- settings ---- */
   // any of these unlock the site (capitals and extra spaces are ignored)
   var PASSWORDS = ['caramel', 'neina', 'heindrich', 'kimberley', 'divine machinery'];
-  var USERNAME = 'visitor';          // name shown in the User name box
   var STORAGE_KEY = 'annie-unlocked';// remembered until the browser tab closes
 
   function isUnlocked() {
@@ -68,7 +67,14 @@
   .lg-body { display: flex; gap: 14px; padding: 16px 12px 10px; }
   .lg-icon { flex: 0 0 48px; image-rendering: pixelated; }
   .lg-main { flex: 1; }
-  .lg-main p { margin: 0 0 14px; line-height: 1.35; }
+  .lg-main { display: flex; flex-direction: column; justify-content: center; }
+  #lg-screen .lg-main p {
+    margin: 0 0 14px; line-height: 1.35; color: #000 !important;
+    font: 13px Tahoma, "MS Sans Serif", Arial, sans-serif !important;
+    text-shadow: none !important; text-align: left;
+  }
+  #lg-screen .lg-row label { color: #000; font: 13px Tahoma, Arial, sans-serif; }
+  .lg-row:last-child { margin-bottom: 0; }
   .lg-row { display: flex; align-items: center; margin-bottom: 8px; }
   .lg-row label { width: 84px; }
   .lg-row input {
@@ -180,9 +186,6 @@
           '<button type="button" class="lg-tbtn" data-lg="cancel">×</button></span></div>' +
         '<div class="lg-body">' + keyIcon +
           '<div class="lg-main">' +
-            '<p>Type a user name and password to log on to Digital Ghost.</p>' +
-            '<div class="lg-row"><label for="lg-user"><u>U</u>ser name:</label>' +
-              '<input id="lg-user" type="text" value="' + USERNAME + '"></div>' +
             '<div class="lg-row"><label for="lg-pass"><u>P</u>assword:</label>' +
               '<input id="lg-pass" type="password"></div>' +
           '</div>' +

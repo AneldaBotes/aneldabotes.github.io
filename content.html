@@ -14,64 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="content.css">
   <link rel="icon" type="image/png" href="cybernaut.png">
-
-<!---Dither Cam launcher: a little phone screen playing a live dithered feed--->
-<style>
-  /* bottom row now holds 4 launchers + INCOMING */
-  .deck-page .row-bottom { grid-template-columns: repeat(4, 1fr) 1.15fr; }
-  @media (max-width: 900px) { .deck-page .row-bottom { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px) { .deck-page .row-bottom { grid-template-columns: 1fr; } }
-
-  .dither-phone {
-    position: relative; display: block; width: 92px; height: 150px;
-    border-radius: 18px; padding: 7px;
-    background: #07060f; border: 2px solid var(--neon-cyan, #00f0ff);
-    box-shadow: 0 0 10px rgba(0, 240, 255, .45), inset 0 0 8px rgba(0, 240, 255, .25);
-    text-decoration: none; transition: transform .2s, box-shadow .2s;
-  }
-  .dither-phone::before { /* camera notch */
-    content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
-    width: 22px; height: 5px; border-radius: 4px; background: #07060f; z-index: 2;
-    box-shadow: 0 0 0 1px rgba(0, 240, 255, .5);
-  }
-  .dither-phone canvas {
-    display: block; width: 100%; height: 100%; border-radius: 12px;
-    image-rendering: pixelated; image-rendering: crisp-edges;
-  }
-  .dither-phone .dp-rec { /* blinking REC dot */
-    position: absolute; right: 13px; bottom: 13px; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--neon-pink, #ff2bd6); box-shadow: 0 0 6px var(--neon-pink, #ff2bd6);
-    animation: dp-blink 1.2s steps(2, start) infinite;
-  }
-  .dither-phone .dp-corners { /* viewfinder brackets */
-    position: absolute; inset: 16px 14px; pointer-events: none;
-    background:
-      linear-gradient(var(--cream, #f6d7a0) 0 0) top left / 9px 1.5px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) top left / 1.5px 9px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) top right / 9px 1.5px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) top right / 1.5px 9px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) bottom left / 9px 1.5px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) bottom left / 1.5px 9px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) bottom right / 9px 1.5px no-repeat,
-      linear-gradient(var(--cream, #f6d7a0) 0 0) bottom right / 1.5px 9px no-repeat;
-    opacity: .8;
-  }
-  .dither-phone:hover, .dither-phone:focus-visible {
-    transform: translateY(-3px) rotate(-2deg);
-    box-shadow: 0 0 18px rgba(0, 240, 255, .7), inset 0 0 8px rgba(0, 240, 255, .35);
-  }
-  .dither-phone:focus-visible { outline: 2px solid var(--neon-pink, #ff2bd6); outline-offset: 4px; }
-  .dither-phone.snap::after { /* shutter flash on press */
-    content: ""; position: absolute; inset: 7px; border-radius: 12px; background: #fff;
-    animation: dp-flash .45s ease-out forwards;
-  }
-  @keyframes dp-blink { to { visibility: hidden; } }
-  @keyframes dp-flash { from { opacity: .9; } to { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .dither-phone .dp-rec { animation: none; }
-    .dither-phone, .dither-phone:hover { transition: none; transform: none; }
-  }
-</style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body class="deck-page">
 
@@ -192,25 +135,12 @@
       <p class="bar-label c-pink">DAYBOOK // OPENS IN NEW TAB</p>
     </div>
 
-    <!---Dither Cam launcher: a phone screen showing a live dithered feed--->
-    <div class="panel panel-launch panel-dither">
-      <div class="launch-bay">
-        <a class="dither-phone" href="https://aneldabotes.github.io/dither-cam/" target="_blank" rel="noopener" aria-label="Open Dither Cam, my live dither camera app, in a new tab">
-          <canvas width="39" height="68" aria-hidden="true"></canvas>
-          <span class="dp-corners" aria-hidden="true"></span>
-          <span class="dp-rec" aria-hidden="true"></span>
-        </a>
-      </div>
-      <p class="scan-range">CAMERA &rarr; 1-BIT</p>
-      <p class="bar-label c-teal">DITHER CAM // OPENS IN NEW TAB</p>
-    </div>
-
     <div class="panel panel-incoming c-teal">
       <h2>INCOMING</h2>
       <p class="status-line">NEW TRANSMISSIONS<span class="caret">_</span></p>
       <ul class="pending">
+        <li><span class="dot"></span>SLOT 04 &mdash; AWAITING SIGNAL</li>
         <li><span class="dot"></span>SLOT 05 &mdash; AWAITING SIGNAL</li>
-        <li><span class="dot"></span>SLOT 06 &mdash; AWAITING SIGNAL</li>
       </ul>
     </div>
   </section>
@@ -373,70 +303,6 @@
     }
     fill();
     setInterval(fill, 60000); // flips over at midnight if the page is left open
-  })();
-</script>
-<script>
-  // Dither Cam tile: a drifting orb, Bayer-dithered, cycling through the app's palettes.
-  // Hover speeds it up and flicks to the next palette; pressing gives a shutter flash.
-  (function () {
-    var link = document.querySelector('.dither-phone');
-    if (!link) return;
-    var cv = link.querySelector('canvas'), ctx = cv.getContext('2d');
-    var W = cv.width, H = cv.height, img = ctx.createImageData(W, H), d = img.data;
-    var B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
-             3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-    var PALS = [
-      [[7,6,15],[255,43,214],[0,240,255],[246,215,160]],   // neon pink + cyan
-      [[15,56,15],[48,98,48],[139,172,15],[155,188,15]],   // Game Boy
-      [[0,26,6],[0,255,65]],                               // night vision
-      [[20,0,43],[255,42,109],[5,217,232],[232,251,255]],  // synthwave
-      [[0,0,0],[255,255,255]]                              // mono
-    ];
-    var pal = 0, t = 0, hover = false, last = performance.now();
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function draw() {
-      var cols = PALS[pal], top = cols.length - 1;
-      var ox = 0.5 + 0.22 * Math.sin(t * 0.9), oy = 0.45 + 0.15 * Math.cos(t * 0.7);
-      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-        var u = x / W, v = y / H;
-        var dx = (u - ox) * W / H, dy = (v - oy), r = Math.sqrt(dx * dx + dy * dy);
-        var lum = Math.max(0, 1 - r * 4.2);                               // the glowing orb
-        lum += 0.22 * (0.5 + 0.5 * Math.sin(v * 9 - t * 2 + u * 3));      // drifting bands behind it
-        lum = Math.min(1, lum);
-        var s = lum * top, b = Math.floor(s);
-        var q = b + ((s - b) > (B[(y & 7) * 8 + (x & 7)] + 0.5) / 64 ? 1 : 0);
-        var c = cols[Math.min(top, q)], p = (y * W + x) * 4;
-        d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
-      }
-      ctx.putImageData(img, 0, 0);
-    }
-
-    var since = 0;
-    function tick(now) {
-      var dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!reduce) {
-        t += dt * (hover ? 2.4 : 0.8);
-        since += dt;
-        if (since > (hover ? 0.9 : 3.5)) { pal = (pal + 1) % PALS.length; since = 0; }
-      }
-      draw();
-      if (!reduce) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-
-    function on() { hover = true; pal = (pal + 1) % PALS.length; since = 0; if (reduce) draw(); }
-    function off() { hover = false; }
-    link.addEventListener('pointerenter', on);
-    link.addEventListener('pointerleave', off);
-    link.addEventListener('focus', on);
-    link.addEventListener('blur', off);
-    link.addEventListener('pointerdown', function () {
-      link.classList.remove('snap'); void link.offsetWidth; link.classList.add('snap');
-    });
-    link.addEventListener('animationend', function (e) {
-      if (e.animationName === 'dp-flash') link.classList.remove('snap');
-    });
   })();
 </script>
 <script src="content.js"></script>

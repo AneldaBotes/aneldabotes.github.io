@@ -17,7 +17,7 @@
 
 <!---Dither Cam launcher: a little phone screen playing a live dithered feed--->
 <style>
-  /* bottom row now holds 6 launchers: two neat rows of three */
+  /* bottom section: rows of three; INCOMING fills whatever is left of the last row */
   .deck-page .row-bottom { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 900px) { .deck-page .row-bottom { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px) { .deck-page .row-bottom { grid-template-columns: 1fr; } }
@@ -117,6 +117,45 @@
     .chroma-iris, .chroma-iris:hover { transition: none; transform: none; }
   }
 
+  /* ---- Imposter launcher: neon wireframe faces with a scanner hunting the odd one out ---- */
+  .deck-page .panel-incoming { grid-column: span 2; align-content: center; }
+  @media (max-width: 640px) { .deck-page .panel-incoming { grid-column: auto; } }
+  .deck-page .panel-imposter { --hot: #ff8a1f; border-color: var(--hot); box-shadow: 0 0 14px rgba(255, 138, 31, .45), inset 0 0 30px rgba(255, 138, 31, .1); }
+  .deck-page .panel-imposter::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 138, 31, .12) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(90deg, rgba(255, 138, 31, .12) 0 1px, transparent 1px 24px);
+  }
+  .deck-page .panel-imposter .bar-label { background: var(--hot); }
+  .imposter-scan {
+    position: relative; display: block; width: 138px; height: 138px; text-decoration: none;
+    filter: drop-shadow(0 0 7px rgba(255, 138, 31, .5)); transition: transform .2s, filter .2s;
+  }
+  .imposter-scan svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .imposter-scan .is-frame { fill: #07060f; stroke: var(--hot, #ff8a1f); stroke-width: 2; }
+  .imposter-scan .is-face { fill: rgba(0, 240, 255, .07); stroke: var(--neon-cyan, #00f0ff); stroke-width: 2.4; stroke-linejoin: round; }
+  .imposter-scan .is-visor { fill: #07060f; stroke: var(--neon-cyan, #00f0ff); stroke-width: 1.6; }
+  .imposter-scan .is-eye { fill: #bffcff; transition: transform .25s; }
+  .imposter-scan .is-mouth { stroke: var(--neon-cyan, #00f0ff); stroke-width: 2.2; stroke-linecap: round; }
+  .imposter-scan .is-aim { fill: none; stroke: var(--cream, #f6d7a0); stroke-width: 2; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+  .imposter-scan .caught .is-face { fill: rgba(255, 43, 214, .25); stroke: var(--neon-pink, #ff2bd6); }
+  .imposter-scan .caught .is-visor, .imposter-scan .caught .is-mouth { stroke: var(--neon-pink, #ff2bd6); }
+  .imposter-scan .caught .is-eye { fill: #fff; }
+  .imposter-scan .caught { animation: is-glitch .5s steps(2) 2; }
+  .imposter-scan .locked { stroke: var(--neon-pink, #ff2bd6); }
+  .imposter-scan:hover, .imposter-scan:focus-visible { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(255, 138, 31, .9)); }
+  .imposter-scan:focus-visible { outline: 2px solid var(--neon-pink, #ff2bd6); outline-offset: 5px; }
+  @keyframes is-glitch {
+    0% { translate: 0 0; filter: none; }
+    30% { translate: -3px 1px; filter: drop-shadow(4px 0 0 #00f0ff); }
+    60% { translate: 3px -1px; filter: drop-shadow(-4px 0 0 #39ff14); }
+    100% { translate: 0 0; filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .imposter-scan, .imposter-scan:hover { transition: none; transform: none; }
+    .imposter-scan .caught { animation: none; }
+  }
+
   @keyframes dp-blink { to { visibility: hidden; } }
   @keyframes dp-flash { from { opacity: .9; } to { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
@@ -205,7 +244,7 @@
     </table>
   </section>
 
-  <!---3. launchers--->
+  <!---3. launchers + incoming--->
   <section class="row row-bottom">
     <div class="panel panel-launch">
       <div class="launch-bay"><a class="atlas-coin" href="https://aneldabotes.github.io/aesthetic-atlas/" target="_blank" rel="noopener" aria-label="Open the Aesthetic Atlas in a new tab">
@@ -279,6 +318,33 @@
       </div>
       <p class="scan-range">LIGHT &rarr; PALETTE</p>
       <p class="bar-label c-lilac">CHROMA IRIS // OPENS IN NEW TAB</p>
+    </div>
+
+    <!---Imposter launcher: neon faces, one of them not like the others--->
+    <div class="panel panel-launch panel-imposter">
+      <div class="launch-bay">
+        <a class="imposter-scan" href="https://aneldabotes.github.io/imposter/" target="_blank" rel="noopener" aria-label="Open Imposter, my party word game, in a new tab">
+          <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+            <path class="is-frame" d="M16 2H138V124L124 138H2V16Z"/>
+            <g class="is-who" transform="translate(13 13)"><g><path class="is-face" d="M27 2C44 2 52 12 52 27S44 52 27 52 2 44 2 27 10 2 27 2Z"/><rect class="is-visor" x="9" y="15" width="36" height="14" rx="3"/><g class="is-eye"><rect x="16" y="19" width="7" height="6"/><rect x="31" y="19" width="7" height="6"/></g><path class="is-mouth" d="M22 36h10"/></g></g>
+            <g class="is-who" transform="translate(73 13)"><g><path class="is-face" d="M10 2H44L52 10V44L44 52H10L2 44V10Z"/><rect class="is-visor" x="9" y="15" width="36" height="14" rx="3"/><g class="is-eye"><rect x="16" y="19" width="7" height="6"/><rect x="31" y="19" width="7" height="6"/></g><path class="is-mouth" d="M22 36h10"/></g></g>
+            <g class="is-who" transform="translate(13 73)"><g><path class="is-face" d="M27 1L53 46L48 52H6L1 46Z"/><rect class="is-visor" x="9" y="22" width="36" height="14" rx="3"/><g class="is-eye"><rect x="16" y="26" width="7" height="6"/><rect x="31" y="26" width="7" height="6"/></g><path class="is-mouth" d="M22 43h10"/></g></g>
+            <g class="is-who" transform="translate(73 73)"><g><path class="is-face" d="M16 2H38L52 16V38L38 52H16L2 38V16Z"/><rect class="is-visor" x="9" y="15" width="36" height="14" rx="3"/><g class="is-eye"><rect x="16" y="19" width="7" height="6"/><rect x="31" y="19" width="7" height="6"/></g><path class="is-mouth" d="M22 36h10"/></g></g>
+            <path class="is-aim" d="M-3 9V-3H9M45 -3H57V9M57 45V57H45M9 57H-3V45"/>
+          </svg>
+        </a>
+      </div>
+      <p class="scan-range">FRIENDS &rarr; SUSPECTS</p>
+      <p class="bar-label">IMPOSTER // OPENS IN NEW TAB</p>
+    </div>
+
+    <div class="panel panel-incoming c-teal">
+      <h2>INCOMING</h2>
+      <p class="status-line">NEW TRANSMISSIONS<span class="caret">_</span></p>
+      <ul class="pending">
+        <li><span class="dot"></span>SLOT 08 &mdash; AWAITING SIGNAL</li>
+        <li><span class="dot"></span>SLOT 09 &mdash; AWAITING SIGNAL</li>
+      </ul>
     </div>
   </section>
 
@@ -644,6 +710,54 @@
     link.addEventListener('focus', function () { hover = true; });
     link.addEventListener('blur', function () { hover = false; });
     link.addEventListener('pointerdown', start);
+  })();
+</script>
+<script>
+  // Imposter tile: one face looks the other way. The scanner hops from face to face,
+  // and when it lands on the imposter that face glitches pink. Then a new imposter is picked.
+  (function () {
+    var link = document.querySelector('.imposter-scan');
+    if (!link) return;
+    var faces = [].slice.call(link.querySelectorAll('.is-who > g')), aim = link.querySelector('.is-aim');
+    var SPOT = [[13, 13], [73, 13], [13, 73], [73, 73]];   // where each face sits
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var odd = 3, at = 0, hops = 0, hover = false, timer = 0;
+
+    function look() {
+      faces.forEach(function (f, i) {
+        f.classList.remove('caught');
+        f.querySelector('.is-eye').style.transform = 'translateX(' + (i === odd ? -4 : 4) + 'px)';
+      });
+    }
+    function point(i) {
+      at = i;
+      aim.style.transform = 'translate(' + SPOT[i][0] + 'px,' + SPOT[i][1] + 'px)';
+      aim.classList.toggle('locked', i === odd);
+      faces[i].classList.toggle('caught', i === odd);
+    }
+    function other(not) { return (not + 1 + Math.floor(Math.random() * 3)) % 4; }
+
+    function step() {
+      var wait;
+      if (at === odd) { odd = other(odd); look(); hops = 0; aim.classList.remove('locked'); wait = 500; at = -1; }
+      else {
+        var next = at < 0 ? other(odd) : other(at);
+        if (++hops > 3) next = odd;                        // never searches for too long
+        point(next);
+        wait = next === odd ? 1700 : 650;
+      }
+      timer = setTimeout(step, hover ? wait * 0.55 : wait);
+    }
+    look();
+    if (reduce) { point(odd); return; }                    // still picture: imposter already caught
+    point(0);
+    timer = setTimeout(step, 900);
+
+    link.addEventListener('pointerenter', function () { hover = true; });
+    link.addEventListener('pointerleave', function () { hover = false; });
+    link.addEventListener('pointerdown', function () {     // pressing catches the imposter straight away
+      clearTimeout(timer); point(odd); timer = setTimeout(step, 1700);
+    });
   })();
 </script>
 <script src="content.js"></script>

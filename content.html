@@ -118,7 +118,7 @@
   }
 
   /* ---- Imposter launcher: neon wireframe faces with a scanner hunting the odd one out ---- */
-  .deck-page .panel-incoming { grid-column: span 2; align-content: center; }
+  .deck-page .panel-incoming { grid-column: span 1; align-content: center; }
   @media (max-width: 640px) { .deck-page .panel-incoming { grid-column: auto; } }
   .deck-page .panel-imposter { --hot: #ff8a1f; border-color: var(--hot); box-shadow: 0 0 14px rgba(255, 138, 31, .45), inset 0 0 30px rgba(255, 138, 31, .1); }
   .deck-page .panel-imposter::before {
@@ -154,6 +154,70 @@
   @media (prefers-reduced-motion: reduce) {
     .imposter-scan, .imposter-scan:hover { transition: none; transform: none; }
     .imposter-scan .caught { animation: none; }
+  }
+
+  /* ---- Divine Machinery Tarot launcher: a gold-edged card that keeps turning over ---- */
+  .deck-page .panel-tarot { --gold: #d8b45a; border-color: var(--gold); box-shadow: 0 0 14px rgba(216, 180, 90, .45), inset 0 0 30px rgba(216, 180, 90, .1); }
+  .deck-page .panel-tarot::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(216, 180, 90, .1) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(90deg, rgba(216, 180, 90, .1) 0 1px, transparent 1px 24px);
+  }
+  .deck-page .panel-tarot .bar-label { background: var(--gold); }
+  .deck-page .panel-tarot .scan-range { text-shadow: 0 0 8px rgba(216, 180, 90, .9); }
+  .tarot-card {
+    position: relative; display: block; width: 90px; height: 160px; z-index: 1;
+    perspective: 700px; text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: transform .25s;
+  }
+  .tarot-card::before { /* soft gold halo, brighter when hovered */
+    content: ""; position: absolute; inset: -24px; border-radius: 30px; pointer-events: none;
+    background: radial-gradient(circle, rgba(216, 180, 90, .4) 35%, rgba(216, 180, 90, 0) 70%);
+    opacity: .5; transition: opacity .3s;
+  }
+  .tarot-card .tc-inner {
+    position: absolute; inset: 0; transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.3, .8, .3, 1);
+  }
+  .tarot-card.show .tc-inner { transform: rotateY(180deg); }
+  .tarot-card .tc-side {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 7px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border: 1.5px solid #d8b45a;
+    box-shadow: 0 0 10px rgba(216, 180, 90, .55), 0 6px 18px rgba(0, 0, 0, .6);
+  }
+  .tarot-card .tc-face { transform: rotateY(180deg); background: #0d1024; }
+  .tarot-card .tc-side img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tarot-card .tc-side svg { display: block; width: 100%; height: 100%; }
+  .tarot-card .tc-side img + svg { display: none; }      /* drawn back only shows if the real image is missing */
+  .tarot-card .tc-side img.gone { display: none; }
+  .tarot-card .tc-side img.gone + svg { display: block; }
+  .tarot-card .tc-name { /* card name under the face */
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 4px 5px; text-align: center;
+    font: 700 9px/1.1 'Antonio', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #f4dc95;
+    background: linear-gradient(transparent, rgba(7, 6, 15, .92) 55%);
+  }
+  .tarot-card .tc-side::after { /* a sweep of light across the card */
+    content: ""; position: absolute; inset: -40% -60%; pointer-events: none;
+    background: linear-gradient(115deg, transparent 42%, rgba(244, 220, 149, .35) 50%, transparent 58%);
+    transform: translateX(-60%); animation: tc-sheen 4.5s ease-in-out infinite;
+  }
+  .tarot-card:hover, .tarot-card:focus-visible { transform: translateY(-4px) rotate(-2deg); }
+  .tarot-card:hover::before, .tarot-card:focus-visible::before { opacity: 1; }
+  .tarot-card:focus-visible { outline: 2px solid #f4dc95; outline-offset: 8px; border-radius: 8px; }
+  .tarot-card.glint .tc-inner::after { /* gold flash on press */
+    content: ""; position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
+    animation: tc-flash .7s ease-out forwards;
+  }
+  @keyframes tc-sheen { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+  @keyframes tc-flash {
+    0% { box-shadow: 0 0 0 0 rgba(244, 220, 149, .95), 0 0 30px 10px rgba(216, 180, 90, .9); }
+    100% { box-shadow: 0 0 0 22px rgba(216, 180, 90, 0), 0 0 60px 30px rgba(216, 180, 90, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tarot-card, .tarot-card:hover { transition: none; transform: none; }
+    .tarot-card .tc-inner { transition: none; }
+    .tarot-card .tc-side::after { animation: none; }
   }
 
   @keyframes dp-blink { to { visibility: hidden; } }
@@ -338,12 +402,33 @@
       <p class="bar-label">IMPOSTER // OPENS IN NEW TAB</p>
     </div>
 
+    <!---Divine Machinery Tarot launcher: a card that keeps turning over to a new Major Arcana--->
+    <div class="panel panel-launch panel-tarot">
+      <div class="launch-bay">
+        <a class="tarot-card" href="https://aneldabotes.github.io/divine-machinery-tarot/" target="_blank" rel="noopener" aria-label="Open Divine Machinery Tarot, my tarot reader, in a new tab">
+          <span class="tc-inner" aria-hidden="true">
+            <span class="tc-side tc-back">
+              <img src="https://aneldabotes.github.io/divine-machinery-tarot/cards/card-back.webp" alt="">
+              <svg viewBox="0 0 90 160" focusable="false"><rect width="90" height="160" fill="#10142f"/><rect x="6" y="6" width="78" height="148" rx="4" fill="none" stroke="#d8b45a" stroke-width="1"/><circle cx="45" cy="80" r="24" fill="none" stroke="#d8b45a" stroke-width="1.4"/><circle cx="45" cy="80" r="16" fill="none" stroke="#8fd3ff" stroke-width=".8" opacity=".7"/><rect x="35" y="70" width="20" height="20" fill="none" stroke="#f4dc95" stroke-width="1" transform="rotate(45 45 80)"/><circle cx="45" cy="80" r="2.5" fill="#f4dc95"/><path d="M45 20v28M45 112v28" stroke="#d8b45a" stroke-width=".8"/></svg>
+            </span>
+            <span class="tc-side tc-face">
+              <img alt="">
+              <svg viewBox="0 0 90 160" focusable="false"><rect width="90" height="160" fill="#0d1024"/><circle cx="45" cy="70" r="20" fill="none" stroke="#8fd3ff" stroke-width="1.2"/><path d="M45 50v40M25 70h40" stroke="#f4dc95" stroke-width="1"/></svg>
+              <span class="tc-name"></span>
+            </span>
+          </span>
+        </a>
+      </div>
+      <p class="scan-range">QUESTION &rarr; SIGNAL</p>
+      <p class="bar-label">DIVINE MACHINERY TAROT // OPENS IN NEW TAB</p>
+    </div>
+
     <div class="panel panel-incoming c-teal">
       <h2>INCOMING</h2>
       <p class="status-line">NEW TRANSMISSIONS<span class="caret">_</span></p>
       <ul class="pending">
-        <li><span class="dot"></span>SLOT 08 &mdash; AWAITING SIGNAL</li>
         <li><span class="dot"></span>SLOT 09 &mdash; AWAITING SIGNAL</li>
+        <li><span class="dot"></span>SLOT 10 &mdash; AWAITING SIGNAL</li>
       </ul>
     </div>
   </section>
@@ -757,6 +842,66 @@
     link.addEventListener('pointerleave', function () { hover = false; });
     link.addEventListener('pointerdown', function () {     // pressing catches the imposter straight away
       clearTimeout(timer); point(odd); timer = setTimeout(step, 1700);
+    });
+  })();
+</script>
+<script>
+  // Divine Machinery Tarot tile: the card turns over to a random Major Arcana, then back.
+  // Hover makes it turn more often; pressing gives a gold flash before the new tab opens.
+  (function () {
+    var link = document.querySelector('.tarot-card');
+    if (!link) return;
+    var BASE = 'https://aneldabotes.github.io/divine-machinery-tarot/cards/major/';
+    var MAJOR = ['00-the-fool', '01-the-magician', '02-the-high-priestess', '03-the-empress', '04-the-emperor',
+      '05-the-hierophant', '06-the-lovers', '07-the-chariot', '08-strength', '09-the-hermit', '10-wheel-of-fortune',
+      '11-justice', '12-the-hanged-man', '13-death', '14-temperance', '15-the-devil', '16-the-tower', '17-the-star',
+      '18-the-moon', '19-the-sun', '20-judgement', '21-the-world'];
+    var faceImg = link.querySelector('.tc-face img'), nameEl = link.querySelector('.tc-name');
+    var backImg = link.querySelector('.tc-back img');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var last = -1, hover = false, timer = 0;
+
+    // a missing image falls back to the drawn card underneath
+    [backImg, faceImg].forEach(function (img) {
+      img.addEventListener('error', function () { img.classList.add('gone'); });
+      img.addEventListener('load', function () { img.classList.remove('gone'); });
+    });
+    if (backImg.complete && !backImg.naturalWidth) backImg.classList.add('gone'); // failed before this script ran
+
+    function pick() {
+      var i; do { i = Math.floor(Math.random() * MAJOR.length); } while (i === last);
+      last = i;
+      var slug = MAJOR[i];
+      faceImg.src = BASE + slug + '.webp';
+      nameEl.textContent = slug.slice(3).replace(/-/g, ' ');
+    }
+
+    function cycle() {
+      if (link.classList.contains('show')) {
+        link.classList.remove('show');                      // turn back over...
+        timer = setTimeout(cycle, hover ? 900 : 2600);
+      } else {
+        pick();                                             // ...choose the next card while it's face down
+        setTimeout(function () { link.classList.add('show'); }, 150);
+        timer = setTimeout(cycle, hover ? 1800 : 3400);
+      }
+    }
+
+    pick();
+    if (reduce) { link.classList.add('show'); return; }    // still picture: one card face up
+    timer = setTimeout(cycle, 1200);
+
+    function on() { hover = true; clearTimeout(timer); cycle(); }
+    function off() { hover = false; }
+    link.addEventListener('pointerenter', on);
+    link.addEventListener('pointerleave', off);
+    link.addEventListener('focus', on);
+    link.addEventListener('blur', off);
+    link.addEventListener('pointerdown', function () {
+      link.classList.remove('glint'); void link.offsetWidth; link.classList.add('glint');
+    });
+    link.addEventListener('animationend', function (e) {
+      if (e.animationName === 'tc-flash') link.classList.remove('glint');
     });
   })();
 </script>

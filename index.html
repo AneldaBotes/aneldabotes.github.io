@@ -1,84 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <script src="login-gate.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cybernaut Annie</title>
-
-<!----y2k fonts---->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divine Machinery Tarot</title>
+<meta name="description" content="An online tarot reader with the Divine Machinery deck: sacred machines, empty crowns and code in the blades.">
+<meta name="theme-color" content="#0a0c1c">
+<link rel="icon" href="cards/card-back.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="orb.css">
-<link rel="stylesheet" href="toggle-bg.css">
-  <link rel="icon" type="image/png" href="cybernaut.png">
-<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-  <!---happy/sad backgrounds: swirl when :) and raining stars when :( --->
-  <canvas class="bg-canvas" id="bg-swirl"></canvas>
-  <canvas class="bg-canvas is-hidden" id="bg-rain"></canvas>
+<div class="stars" aria-hidden="true"></div>
 
-  <!---happy or sad button--->
-  <div class="corner-container">
-    <label class="main-toggle">
-      <input class="main-checkbox" type="checkbox" />
-      <div class="main-track"></div>
-      <div class="main-knob"></div>
+<header class="top">
+  <button class="brand" data-go="home" aria-label="Home">
+    <span class="sigil" aria-hidden="true"></span>
+    <span><b>DIVINE MACHINERY</b><small>tarot</small></span>
+  </button>
+  <nav>
+    <button data-go="home" class="navbtn active">Reading</button>
+    <button data-go="deck" class="navbtn">The Deck</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME / SETUP -->
+  <section id="home" class="view active">
+    <h1 class="title">Ask the machine</h1>
+    <p class="lead">Hold a question in mind, choose a spread, and let the deck answer.</p>
+
+    <label class="question">
+      <span>Your question <em>(optional)</em></span>
+      <input id="question" type="text" maxlength="140" placeholder="What do I need to know right now?">
     </label>
+
+    <div class="spreads" role="radiogroup" aria-label="Spread">
+      <button class="spread active" data-spread="one" role="radio" aria-checked="true">
+        <span class="mini"><i></i></span><b>One card</b><small>A daily signal</small>
+      </button>
+      <button class="spread" data-spread="three" role="radio" aria-checked="false">
+        <span class="mini"><i></i><i></i><i></i></span><b>Three cards</b><small>Past · Present · Future</small>
+      </button>
+      <button class="spread" data-spread="five" role="radio" aria-checked="false">
+        <span class="mini five"><i></i><i></i><i></i><i></i><i></i></span><b>Five cards</b><small>The Crossroads</small>
+      </button>
+    </div>
+
+    <label class="toggle">
+      <input id="reversals" type="checkbox" checked>
+      <span class="sw" aria-hidden="true"></span>
+      Include reversed cards
+    </label>
+
+    <div class="deckwrap">
+      <div class="pile" id="pile" aria-hidden="true"></div>
+    </div>
+    <button class="primary" id="shuffle">Shuffle &amp; draw</button>
+  </section>
+
+  <!-- READING -->
+  <section id="reading" class="view">
+    <p class="asked" id="asked"></p>
+    <div class="spread-table" id="table"></div>
+    <p class="hint" id="hint">Tap each card to reveal it.</p>
+    <div class="results" id="results"></div>
+    <div class="actions">
+      <button class="primary" id="again">New reading</button>
+    </div>
+  </section>
+
+  <!-- DECK GALLERY -->
+  <section id="deck" class="view">
+    <h1 class="title">The Deck</h1>
+    <p class="lead">78 cards. Tap any card to read it.</p>
+    <div class="filters" id="filters"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<!-- CARD DETAIL -->
+<dialog id="detail">
+  <button class="close" id="closeDetail" aria-label="Close">×</button>
+  <div class="detail">
+    <div class="bigcard"><img id="dImg" alt=""></div>
+    <div class="dtext">
+      <p class="dnum" id="dNum"></p>
+      <h2 id="dName"></h2>
+      <p class="dpos" id="dPos"></p>
+      <p class="kw" id="dKw"></p>
+      <h3 id="dMainH">Upright</h3>
+      <p id="dMain"></p>
+      <h3 id="dOtherH">Reversed</h3>
+      <p id="dOther" class="dim"></p>
+      <h3>In this deck</h3>
+      <p id="dNote" class="note"></p>
+      <h3>Clearly seen</h3>
+      <ul id="dSeen" class="symbols"></ul>
+      <h3 class="hidden-h">Hidden in the image</h3>
+      <ul id="dHidden" class="symbols hidden-list"></ul>
+    </div>
   </div>
+</dialog>
 
-  <h1>Digital Ghost<span class="orb-inline" id="rainbow-orb"></span></h1>
-  <p>Loving awareness - soft in the machine - collecting pixels</p>
+<footer>Divine Machinery Tarot · for reflection and play, not prediction</footer>
 
-  <!-- Fairy dust cursor trail -->
-  <script>
-    (function () {
-      var sparkleColors = ['#ff1ab3', '#ff6fd8', '#00ffff', '#ffffff'];
-      var lastSpawn = 0;
-      var throttleMs = 40;
-
-      function spawnSparkle(x, y) {
-        var sparkle = document.createElement('div');
-        sparkle.className = 'fairy-sparkle';
-
-        var size = Math.random() * 8 + 5;
-        sparkle.style.width = size + 'px';
-        sparkle.style.height = size + 'px';
-        sparkle.style.left = (x + (Math.random() * 12 - 6)) + 'px';
-        sparkle.style.top = (y + (Math.random() * 12 - 6)) + 'px';
-        sparkle.style.background = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-        sparkle.style.setProperty('--drift', (Math.random() * 24 - 12) + 'px');
-
-        document.body.appendChild(sparkle);
-
-        window.setTimeout(function () {
-          sparkle.remove();
-        }, 750);
-      }
-
-      document.addEventListener('mousemove', function (e) {
-        var now = Date.now();
-        if (now - lastSpawn < throttleMs) return;
-        lastSpawn = now;
-        spawnSparkle(e.clientX, e.clientY);
-      });
-    })();
-  </script>
-
-  <!---taskbar navigation--->
-    <div class="taskbar">
-    <a class="start-button" href="index.html">START</a>
-    <a class="taskbar-tab" href="about.html">About Me</a>
-    <a class="taskbar-tab" href="content.html">Content</a>
-    <a class="taskbar-tab" href="gallery.html">Gallery</a>
-    <a class="taskbar-tab" href="guestbook.html">Guestbook</a>
-  </div>
-  
-<script src="orb.js"></script>
-<script src="toggle-bg.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -37,7 +37,6 @@ window.CARDS = [
    "a leap"
   ],
   "upright": "A fresh start with no map. Step forward with curiosity: not knowing yet is part of the gift.",
-  "reversed": "Recklessness, or fear that keeps you frozen at the edge. Check the ground, then decide whether to jump.",
   "note": "A traveller at the cliff edge with a small mechanical dog at heel: the program before its first line of code.",
   "seen": [
    "The figure made of light-wire: a self that is still more potential than body. The program hasn't been compiled yet.",
@@ -69,7 +68,6 @@ window.CARDS = [
    "making it real"
   ],
   "upright": "Everything you need is already on the table. Connect the idea to the action and make it real.",
-  "reversed": "Scattered energy, tricks or talent left unused. Power without honesty short-circuits.",
   "note": "One hand draws lightning from above, the other grounds it. On his console wait the four suit tools: memory core, power cell, code blade and processor coin.",
   "seen": [
    "One hand lifts a wand that pulls down lightning and green code; the other pours golden light to the ground: \"as above, so below\". He is the channel between the source and the world.",
@@ -99,7 +97,6 @@ window.CARDS = [
    "stillness"
   ],
   "upright": "The answer is quiet and it is inside you. Wait, watch and listen to what you already sense.",
-  "reversed": "Ignoring your gut, or secrets kept too long. The noise is drowning out the signal.",
   "note": "An empty veiled robe between the dark and the light pillar: the knowledge behind the firewall.",
   "seen": [
    "The empty robe: she is presence without a body, the knowledge you feel but can't point to.",
@@ -129,7 +126,6 @@ window.CARDS = [
    "growth"
   ],
   "upright": "A season of growth. Care for what you are building, and let comfort and beauty in.",
-  "reversed": "Neglecting yourself, or smothering others. Creativity blocked by giving too much away.",
   "note": "Her throne is a server rack overgrown with vines: the machine and the garden become one.",
   "seen": [
    "Her throne is a server rack swallowed by vines: technology and nature have grown into one living thing.",
@@ -159,7 +155,6 @@ window.CARDS = [
    "protection"
   ],
   "upright": "Order, rules and steady leadership. Build the frame that lets things last.",
-  "reversed": "Control turning rigid, or no structure at all. Rules that serve the ruler, not the people.",
   "note": "Red robes over armour on a throne of rams. The barren mountains show what discipline can build on bare rock.",
   "seen": [
    "Four ram heads on the stone throne: Aries and Mars, drive, will and the first push of spring.",
@@ -189,7 +184,6 @@ window.CARDS = [
    "ritual"
   ],
   "upright": "Learn from a tradition, a teacher or a system that already works. There is wisdom in the shared way.",
-  "reversed": "Breaking from convention, or obeying without thinking. Question the doctrine.",
   "note": "The keeper of the original code, with two followers and the crossed keys at his feet.",
   "seen": [
    "The golden triple crown with rings of light like a planet's: authority over body, mind and spirit, and over the stars.",
@@ -219,7 +213,6 @@ window.CARDS = [
    "connection"
   ],
   "upright": "A deep connection, or a choice that shows what you truly value.",
-  "reversed": "Misalignment, temptation or a choice you keep avoiding. Head and heart are out of sync.",
   "note": "The couple of light appears for the first time here. You will meet them again later in the deck.",
   "seen": [
    "The couple of light: two beings made of glowing energy, meeting as equals. They come back in the Four of Wands and beyond.",
@@ -249,7 +242,6 @@ window.CARDS = [
    "direction"
   ],
   "upright": "Focus and determination carry you forward. Steer opposing forces in one direction.",
-  "reversed": "Losing control, or pushing hard without a direction. Pull back and realign.",
   "note": "There are no reins: the empty armour steers the black and the white sphinx by will alone.",
   "seen": [
    "Empty armour with no reins: control by will alone, not by force on the reins.",
@@ -279,7 +271,6 @@ window.CARDS = [
    "inner power"
   ],
   "upright": "Gentle strength beats force. Calm the wild thing with patience, not a fight.",
-  "reversed": "Self-doubt, or raw emotion taking over. Be kind to your own lion.",
   "note": "The infinity loop floats above: power that is quiet and endless.",
   "seen": [
    "Lace-gloved hands holding the mechanical lion's jaw: control through gentleness, not a fight.",
@@ -309,7 +300,6 @@ window.CARDS = [
    "the search"
   ],
   "upright": "Step back from the noise. Your own light is enough to see the next step.",
-  "reversed": "Isolation that has gone too far, or refusing to look inward at all.",
   "note": "He has cut his cables to the glowing city below and walks offline with his lantern.",
   "seen": [
    "The lantern holds a six-pointed star: the Seal of Solomon, wisdom passed on as a guiding light.",
@@ -338,7 +328,6 @@ window.CARDS = [
    "turning point"
   ],
   "upright": "Things are turning. Luck is shifting, so ride the change instead of fighting it.",
-  "reversed": "Resisting change, or a run of bad luck. The wheel still turns, and this will pass.",
   "note": "The four creatures in the corners are reading their books: they are still learning. In the World, their hands are empty.",
   "seen": [
    "The golden wheel with a glowing processor at its heart: fate is a system that keeps turning.",
@@ -368,7 +357,6 @@ window.CARDS = [
    "accountability"
   ],
   "upright": "A fair outcome and a clear decision. What you put in comes back to you.",
-  "reversed": "Unfairness, dishonesty or avoiding responsibility. Something is out of balance.",
   "note": "Empty robes hold a blade of code and balanced scales: judgement without bias.",
   "seen": [
    "Empty green and red robes holding court: judgement without a face, without bias.",
@@ -398,7 +386,6 @@ window.CARDS = [
    "waiting"
   ],
   "upright": "Stop, and look at it upside down. Letting go is what brings the insight.",
-  "reversed": "Stalling, or a sacrifice that leads nowhere. Waiting has become an excuse.",
   "note": "Hung from the machine's frame, drained by cables, yet the halo around his head still glows.",
   "seen": [
    "He hangs upside down from a rusted T-shaped frame of the machine: a tau cross, the old sign of sacrifice made into scaffolding.",
@@ -428,7 +415,6 @@ window.CARDS = [
    "transition"
   ],
   "upright": "Something ends so that something new can begin. Let it go.",
-  "reversed": "Clinging to what is already over. The change is coming either way.",
   "note": "The porcelain horse returns in the Sun: every ending carries a beginning.",
   "seen": [
    "The knight in black armour with gold circuits on a white porcelain horse: the ending that comes for every system.",
@@ -458,7 +444,6 @@ window.CARDS = [
    "blending"
   ],
   "upright": "Mix things slowly and in the right amounts. Healing takes time.",
-  "reversed": "Excess, imbalance or rushing. Something needs to be brought back to the middle.",
   "note": "Liquid light flows between two cups, one foot in the water and one on the land.",
   "seen": [
    "Liquid light poured from one golden cup to another: mixing the right amounts, slowly, until things heal.",
@@ -488,7 +473,6 @@ window.CARDS = [
    "dependence"
   ],
   "upright": "Chains you could take off yourself. Look honestly at what owns you.",
-  "reversed": "Breaking free. You are ready to face the shadow and walk away from it.",
   "note": "Two uploaded minds are chained to the machine god, but look closely: the chains are loose.",
   "seen": [
    "The machine god in a black robe with gold circuits, ram horns and torn bat wings: the dark side of what we build and worship.",
@@ -518,7 +502,6 @@ window.CARDS = [
    "collapse"
   ],
   "upright": "What was built on false ground falls. It hurts, and it clears the way.",
-  "reversed": "Disaster narrowly avoided, or fear of a fall that needs to happen.",
   "note": "Lightning strikes the tower and its crown is blown away: the system crash that forces a rebuild.",
   "seen": [
    "A black server tower struck by lightning: the system crash that forces a rebuild.",
@@ -548,7 +531,6 @@ window.CARDS = [
    "inspiration"
   ],
   "upright": "After the storm comes calm. Trust the future and let yourself heal.",
-  "reversed": "Lost faith or discouragement. The light is still there, even if you can't see it yet.",
   "note": "Water of light pours onto the land and into the pool under one great star and seven small ones.",
   "seen": [
    "A crystal woman pours water onto the land and into the pool: renewal for body and soul at the same time.",
@@ -577,7 +559,6 @@ window.CARDS = [
    "uncertainty"
   ],
   "upright": "Not everything is as it seems. Move carefully through the fog and trust instinct over appearances.",
-  "reversed": "The fog is lifting. Confusion clears and old fears lose their grip.",
   "note": "Between two dark towers a dog and a wolf howl: the tame and the wild in every mind.",
   "seen": [
    "The moon has a sleeping woman's face crying golden tears: the dreaming mind, where feeling turns into illusion.",
@@ -607,7 +588,6 @@ window.CARDS = [
    "clarity"
   ],
   "upright": "Warmth, success and simple happiness. Everything is in the open, and it is good.",
-  "reversed": "Joy dimmed for a while, or too much confidence. The sun is still behind the cloud.",
   "note": "The child of light rides Death's porcelain horse: what ended has been reborn.",
   "seen": [
    "The golden sun with a calm face inside rings of circuitry: clarity and life, powered by the machine.",
@@ -637,7 +617,6 @@ window.CARDS = [
    "rebirth"
   ],
   "upright": "A wake-up call. Look back on your life honestly, then rise and answer the call.",
-  "reversed": "Self-doubt, ignoring the call, or judging yourself far too harshly.",
   "note": "The grey figures rise as the trumpet sounds: memories called back into the light.",
   "seen": [
    "The angel with a hood of light, a blue holographic robe and mechanical red wings blows the golden trumpet: the call to wake up.",
@@ -666,7 +645,6 @@ window.CARDS = [
    "arrival"
   ],
   "upright": "A cycle is complete. Celebrate how far you have come and who you have become.",
-  "reversed": "Loose ends, or almost there. Finish what is left before you start something new.",
   "note": "Nobody is inside the dancing silk: the self has become the whole. The four creatures from the Wheel now hold nothing.",
   "seen": [
    "Dancing purple silk with nobody inside: the self has become the whole, no body needed.",
@@ -694,7 +672,6 @@ window.CARDS = [
    "overflow"
   ],
   "upright": "A new emotional beginning: love, compassion or creativity pouring in.",
-  "reversed": "Feelings blocked or emptied out. Start by filling your own cup.",
   "note": "A single memory core overflowing with blue light.",
   "seen": [
    "A mechanical hand from the clouds offers a glass chalice: a gift of feeling, given freely.",
@@ -721,7 +698,6 @@ window.CARDS = [
    "mutual respect"
   ],
   "upright": "A meeting of equals. Connection, partnership or making up.",
-  "reversed": "Imbalance or broken trust. The bond has fallen out of sync.",
   "note": "Two cups raised towards each other, the link between them glowing.",
   "seen": [
    "Two wireframe figures face each other and raise their cups: a meeting of equals.",
@@ -749,7 +725,6 @@ window.CARDS = [
    "community"
   ],
   "upright": "Celebrate with your people. Joy shared is joy doubled.",
-  "reversed": "Too much partying, gossip, or feeling left out of the circle.",
   "note": "Three friends raise their cups in a cathedral of servers.",
   "seen": [
    "Three women of light, blue, pink and gold, raise their cups together: friendship and shared joy.",
@@ -777,7 +752,6 @@ window.CARDS = [
    "missed offers"
   ],
   "upright": "Bored or withdrawn, you may miss what is being offered right now.",
-  "reversed": "Waking up. You are ready to accept the offer and re-engage.",
   "note": "A fourth cup is offered from a cloud, and it goes unnoticed.",
   "seen": [
    "A wireframe man sits cross-legged under a tree, arms folded: closed off and unmoved.",
@@ -804,7 +778,6 @@ window.CARDS = [
    "loss"
   ],
   "upright": "Grief over what has spilled. Two cups still stand behind you.",
-  "reversed": "Acceptance and moving on. You are ready to turn around.",
   "note": "Three cups lie spilled, but two stand untouched.",
   "seen": [
    "A hooded figure in a coat of dangling cables stands with his head bowed: grief, heavy and wrapped around him.",
@@ -832,7 +805,6 @@ window.CARDS = [
    "childhood"
   ],
   "upright": "Sweet memories and simple kindness. The past revisited with warmth.",
-  "reversed": "Stuck in the past, or remembering it better than it was.",
   "note": "A gift of flowers in a cup: a memory handed on.",
   "seen": [
    "An older child in a red hood hands a cup with a white flower to a smaller girl: kindness, innocence and a memory passed on.",
@@ -860,7 +832,6 @@ window.CARDS = [
    "illusion"
   ],
   "upright": "Too many options, and some are illusions. Choose with clear eyes.",
-  "reversed": "Clarity returns. A decision is finally made.",
   "note": "A shadow stares in shock at seven visions, and not all of them are real.",
   "seen": [
    "A black shadow of a person grips their head in front of seven visions: too many options, and some are illusions.",
@@ -887,7 +858,6 @@ window.CARDS = [
    "letting go"
   ],
   "upright": "Leaving what no longer fulfils you, even if it took a long time to build.",
-  "reversed": "Fear of leaving, or drifting without a destination.",
   "note": "A figure walks away under the moon, trailing a cut cable.",
   "seen": [
    "A figure in a red cloak walks away up a rocky path with a staff of light: leaving what no longer fulfils you.",
@@ -915,7 +885,6 @@ window.CARDS = [
    "contentment"
   ],
   "upright": "The wish card. Contentment, pleasure and a job well done.",
-  "reversed": "Smugness, or pleasure that feels empty.",
   "note": "Nine cups displayed proudly behind a satisfied host.",
   "seen": [
    "A golden wireframe man sits with folded arms and a satisfied smile: the wish card, contentment and a job well done.",
@@ -942,7 +911,6 @@ window.CARDS = [
    "lasting happiness"
   ],
   "upright": "Emotional fulfilment and a real sense of home.",
-  "reversed": "Disconnection at home, or values that clash.",
   "note": "A family under an arch of light around the ringed planet.",
   "seen": [
    "Ten glowing cups arc across a holographic rainbow: emotional fulfilment and promise.",
@@ -970,7 +938,6 @@ window.CARDS = [
    "imagination"
   ],
   "upright": "A playful message from the heart. Trust your creative instincts.",
-  "reversed": "Emotional immaturity, or a creative idea that stays a daydream.",
   "note": "A clockwork fish peeks out of the cup. It becomes the King's necklace.",
   "seen": [
    "Empty blue velvet clothes stand on the shore, holding a cup: the curious young heart, still taking shape.",
@@ -998,7 +965,6 @@ window.CARDS = [
    "following the heart"
   ],
   "upright": "An offer of love or art. Follow your heart, gracefully.",
-  "reversed": "Moodiness or unrealistic dreams. Charm without substance.",
   "note": "An empty suit of armour rides slowly, carrying the cup forward.",
   "seen": [
    "An empty suit of armour with a winged helmet: Hermes the messenger, the knight who brings an offer.",
@@ -1026,7 +992,6 @@ window.CARDS = [
    "emotional depth"
   ],
   "upright": "Emotional intelligence and calm care, for others and for yourself.",
-  "reversed": "Martyrdom or emotional overwhelm. You cannot pour from an empty cup.",
   "note": "She guards a sealed cup: feelings honoured, but kept safe.",
   "seen": [
    "An empty veiled robe under a crown, sitting at the edge of the sea: deep feeling and calm care.",
@@ -1053,7 +1018,6 @@ window.CARDS = [
    "calm"
   ],
   "upright": "Calm control of feeling, and wise counsel in rough water.",
-  "reversed": "Coldness, manipulation or moods pushed down.",
   "note": "The Page's clockwork fish now hangs as a necklace on his chest.",
   "seen": [
    "The King's throne sits on a stone block in a rough sea: calm control while the water rages around him.",
@@ -1081,7 +1045,6 @@ window.CARDS = [
    "a spark"
   ],
   "upright": "A burst of energy and a new idea that is ready to grow.",
-  "reversed": "Delays, or a lack of drive. The spark is there but not yet lit.",
   "note": "One wand of living fire rises from the clouds over a castle.",
   "seen": [
    "A gauntleted hand in a circuit-embroidered red sleeve bursts from the cloud, gripping a glass tube of living fire: a spark of power handed to you.",
@@ -1109,7 +1072,6 @@ window.CARDS = [
    "the future"
   ],
   "upright": "The world is in your hand. Plan your next move.",
-  "reversed": "Fear of the unknown, or playing it too safe.",
   "note": "A ruler on the castle wall weighs a globe and looks to the horizon.",
   "seen": [
    "A man of light on the castle wall holds a globe in his hand: the world is in your hand, so plan your move.",
@@ -1137,7 +1099,6 @@ window.CARDS = [
    "progress"
   ],
   "upright": "Your ships are coming in. Think bigger and look further.",
-  "reversed": "Setbacks or delays. Plans need more time.",
   "note": "A traveller watches ships cross a golden sea.",
   "seen": [
    "A man of light stands on a cliff with his back to us, watching golden ships cross the sea: your ships are coming in.",
@@ -1165,7 +1126,6 @@ window.CARDS = [
    "a milestone"
   ],
   "upright": "A joyful milestone and a warm welcome home.",
-  "reversed": "Tension at home, or plans that fall through.",
   "note": "The couple of light walk through a gateway of four wands, celebrating.",
   "seen": [
    "The couple of light walk out under a gate of four flaming wands, holding up bouquets: a joyful milestone.",
@@ -1193,7 +1153,6 @@ window.CARDS = [
    "rivalry"
   ],
   "upright": "Clashing ideas and healthy rivalry. Nobody is really hurt.",
-  "reversed": "Avoiding conflict, or finally bringing it to an end.",
   "note": "Five rivals clash their wands in a mock fight.",
   "seen": [
    "Five people of light in different clothes clash their flaming wands: clashing ideas and rivalry.",
@@ -1220,7 +1179,6 @@ window.CARDS = [
    "pride"
   ],
   "upright": "Public success. Your work is seen and celebrated.",
-  "reversed": "Ego, or a fall from grace. Success without support.",
   "note": "A victor rides through a cheering crowd, a laurel on the wand.",
   "seen": [
    "A rider of light wearing a laurel crown rides through the cheering crowd: public victory and recognition.",
@@ -1247,7 +1205,6 @@ window.CARDS = [
    "courage"
   ],
   "upright": "Hold your position. You have the high ground.",
-  "reversed": "Overwhelmed, or ready to give up the fight.",
   "note": "A lone fighter on a cliff fends off six wands from below.",
   "seen": [
    "A fierce figure of light stands on a high cliff, blocking six wands coming up from below: holding your ground.",
@@ -1274,7 +1231,6 @@ window.CARDS = [
    "news"
   ],
   "upright": "Things move fast now. News and momentum arrive.",
-  "reversed": "Delays and frustration. The energy is stuck in the air.",
   "note": "Eight wands fly like comets over a river valley.",
   "seen": [
    "Eight flaming wands shoot through the sky like comets: speed, movement and news arriving.",
@@ -1302,7 +1258,6 @@ window.CARDS = [
    "the last stand"
   ],
   "upright": "Wounded but still standing. One more push.",
-  "reversed": "Exhaustion, or suspicion of everyone around you.",
   "note": "A tired guard leans on one wand in front of a wall of eight.",
   "seen": [
    "A wounded man of light with a bandaged head leans on his wand: wounded but still standing.",
@@ -1330,7 +1285,6 @@ window.CARDS = [
    "overload"
   ],
   "upright": "Carrying too much, and it is slowing you down.",
-  "reversed": "Putting it down. Time to delegate or say no.",
   "note": "A bent figure carries ten wands towards a distant town.",
   "seen": [
    "A young man of light bent double, hugging ten flaming wands: carrying too much.",
@@ -1357,7 +1311,6 @@ window.CARDS = [
    "discovery"
   ],
   "upright": "A bright new idea, and the excitement to chase it.",
-  "reversed": "Scattered energy, or plans that never start.",
   "note": "A small mechanical salamander climbs the Page's wand.",
   "seen": [
    "Empty yellow clothes, an orange cape and a feathered hat stand in the desert holding a wand: a bright new idea and the urge to chase it.",
@@ -1385,7 +1338,6 @@ window.CARDS = [
    "impulsiveness"
   ],
   "upright": "Bold action and fast movement. Go after it.",
-  "reversed": "Haste, recklessness, or a fire that burns out.",
   "note": "An empty suit of armour charges on a rearing horse, its plume like flame.",
   "seen": [
    "An empty suit of armour on a rearing mechanical horse with a mane of flames: bold action and adventure.",
@@ -1413,7 +1365,6 @@ window.CARDS = [
    "determination"
   ],
   "upright": "Magnetic confidence. Lead with warmth and courage.",
-  "reversed": "Jealousy, or burnout from carrying everyone else.",
   "note": "A black mechanical cat sits at her feet, watching you.",
   "seen": [
    "Empty golden robes embroidered with sunflowers sit on a throne carved with lions: warmth, confidence and joy.",
@@ -1441,7 +1392,6 @@ window.CARDS = [
    "boldness"
   ],
   "upright": "A visionary who turns ideas into empires.",
-  "reversed": "Impatience, arrogance, or a goal no one else shares.",
   "note": "The Page's little salamander now sits beside the King's throne.",
   "seen": [
    "Empty orange robes with a green collar and a yellow stole covered in salamanders: a visionary leader of the fire court.",
@@ -1469,7 +1419,6 @@ window.CARDS = [
    "truth"
   ],
   "upright": "A breakthrough. The truth cuts through the fog.",
-  "reversed": "Confusion, or a sharp mind used to hurt.",
   "note": "One crystal blade rises through a crown, code glowing inside it.",
   "seen": [
    "A glass hand with a circuit-embroidered cuff holds up a crystal sword from the clouds: a breakthrough, the truth handed down.",
@@ -1497,7 +1446,6 @@ window.CARDS = [
    "avoidance"
   ],
   "upright": "Stuck between two choices, blindfolded on purpose.",
-  "reversed": "The blindfold comes off. Information arrives and the stalemate breaks.",
   "note": "A blindfolded woman holds two blades by the sea under a crescent moon.",
   "seen": [
    "A woman of light, blindfolded, holds two crystal swords crossed over her chest: stuck between two choices, on purpose.",
@@ -1525,7 +1473,6 @@ window.CARDS = [
    "sorrow"
   ],
   "upright": "A painful truth that hurts the heart. Let yourself feel it.",
-  "reversed": "Healing begins. The pain is starting to be released.",
   "note": "Three blades pierce a heart in the rain; warm light leaks from the cracks.",
   "seen": [
    "A red heart pierced by three swords: a painful truth that cuts deep.",
@@ -1551,7 +1498,6 @@ window.CARDS = [
    "stillness"
   ],
   "upright": "Rest and recover. Power down before the next battle.",
-  "reversed": "Restlessness, or burnout from refusing to stop.",
   "note": "A knight sleeps on a tomb under stained glass, three blades on the wall.",
   "seen": [
    "A knight of light in golden armour lies on a tomb with his hands raised in prayer: rest and recovery.",
@@ -1578,7 +1524,6 @@ window.CARDS = [
    "tension"
   ],
   "upright": "A win that costs more than it is worth.",
-  "reversed": "Making peace, or walking away from a pointless fight.",
   "note": "The victor smirks, but he is left alone with the swords.",
   "seen": [
    "A red-haired man of light smirks as he gathers the swords: a win that costs more than it is worth.",
@@ -1605,7 +1550,6 @@ window.CARDS = [
    "calmer waters"
   ],
   "upright": "Leaving troubled water for calmer shores.",
-  "reversed": "Unfinished business, or resisting a necessary move.",
   "note": "A ferryman carries a woman and child across the water towards the lights.",
   "seen": [
    "A ferryman of light pushes a boat across the water, carrying a woman in an orange cloak and a child: leaving trouble for calmer shores.",
@@ -1632,7 +1576,6 @@ window.CARDS = [
    "getting away with it"
   ],
   "upright": "Strategy, stealth, or someone not playing fair.",
-  "reversed": "Coming clean, or a plan that is exposed.",
   "note": "A thief tiptoes from the camp with five swords, grinning.",
   "seen": [
    "A grinning thief of light tiptoes away from the camp with five swords: strategy, stealth, or someone not playing fair.",
@@ -1659,7 +1602,6 @@ window.CARDS = [
    "fear"
   ],
   "upright": "Trapped, but the way out is open. Fear is the real prison.",
-  "reversed": "Taking off the blindfold and walking free.",
   "note": "Eight blades stand around her, with a gap in front she cannot see.",
   "seen": [
    "A blindfolded woman of light stands bound in shallow water among eight swords: trapped, but the way out is open.",
@@ -1687,7 +1629,6 @@ window.CARDS = [
    "worry"
   ],
   "upright": "Worry at 3 a.m. The fear is bigger in the dark than in daylight.",
-  "reversed": "The worst is passing. Talk about it and let the light in.",
   "note": "Nine glowing blades hang over the bed of a woman who cannot sleep.",
   "seen": [
    "A woman of light sits up in bed with her face in her hands: worry at 3 a.m.",
@@ -1715,7 +1656,6 @@ window.CARDS = [
    "release"
   ],
   "upright": "An ending that hurts. But this is the bottom, and dawn is coming.",
-  "reversed": "Recovery begins. The worst is behind you.",
   "note": "Ten blades, a black sky, and a thin line of golden dawn.",
   "seen": [
    "A man of light lies face down with ten swords in his back: an ending that hurts, the bottom.",
@@ -1743,7 +1683,6 @@ window.CARDS = [
    "vigilance"
   ],
   "upright": "Sharp eyes and a quick mind. Watch, learn and ask questions.",
-  "reversed": "Gossip, or ideas that run ahead of the facts.",
   "note": "A tiny silver butterfly rests on the Page's crossguard.",
   "seen": [
    "Empty clothes on a windy hill hold a crystal sword straight up: sharp eyes and a quick mind, alert.",
@@ -1771,7 +1710,6 @@ window.CARDS = [
    "drive"
   ],
   "upright": "Charging ahead with a clear goal.",
-  "reversed": "Rushing in without thinking, or running over others.",
   "note": "An empty suit of armour gallops into the storm on a white horse.",
   "seen": [
    "An empty suit of armour charges on a white horse, sword raised: rushing in with a clear goal.",
@@ -1798,7 +1736,6 @@ window.CARDS = [
    "honest boundaries"
   ],
   "upright": "Clear, fair and direct. Speak the truth kindly.",
-  "reversed": "Coldness, or words that cut too deep.",
   "note": "Crystal butterflies rise from her open glove as she speaks.",
   "seen": [
    "An empty robe sits on a high throne above the clouds, a sword held straight up: clear, fair and direct.",
@@ -1826,7 +1763,6 @@ window.CARDS = [
    "truth"
   ],
   "upright": "Clear thinking and fair judgement. Lead with logic.",
-  "reversed": "Cold power, or rules used to control.",
   "note": "Butterflies and crescent moons carved on his throne: the mind made king.",
   "seen": [
    "An empty king's robe sits on a stone throne in a quiet field, sword upright beside him: clear thinking and fair judgement.",
@@ -1854,7 +1790,6 @@ window.CARDS = [
    "a new venture"
   ],
   "upright": "A real-world opportunity: money, work or health ready to grow.",
-  "reversed": "A missed chance, or a plan without solid ground.",
   "note": "A hand offers one golden processor coin above a garden gate.",
   "seen": [
    "A glass hand with a gold circuit cuff holds out a gold coin from the clouds: a real-world opportunity, offered.",
@@ -1882,7 +1817,6 @@ window.CARDS = [
    "juggling"
   ],
   "upright": "Juggling priorities, and keeping your balance on the waves.",
-  "reversed": "Overwhelm. Too many things in the air.",
   "note": "Two coins linked by a glowing cable in the shape of infinity.",
   "seen": [
    "A dancer of light in a tall red hat juggles two coins: juggling priorities.",
@@ -1910,7 +1844,6 @@ window.CARDS = [
    "collaboration"
   ],
   "upright": "Skilled work, done together. Each person's input matters.",
-  "reversed": "Poor teamwork, or doing it all alone.",
   "note": "A mason carves circuits into a cathedral while the architects watch.",
   "seen": [
    "A craftsman of light stands on a bench and carves the cathedral arch: skilled work.",
@@ -1938,7 +1871,6 @@ window.CARDS = [
    "holding on"
   ],
   "upright": "Holding tight to what you have. Safe, but closed.",
-  "reversed": "Letting go of control, or spending carelessly.",
   "note": "He grips one coin to his chest and stands on two more.",
   "seen": [
    "A man of light grips a coin to his chest: holding tight to what he has.",
@@ -1965,7 +1897,6 @@ window.CARDS = [
    "worry"
   ],
   "upright": "Hard times and feeling left out in the cold.",
-  "reversed": "Recovery. Help is accepted, and the worst is over.",
   "note": "Two travellers walk past a warm window in the snow without looking up.",
   "seen": [
    "Two people of light, one on crutches, walk barefoot through the snow: hard times, out in the cold.",
@@ -1992,7 +1923,6 @@ window.CARDS = [
    "fairness"
   ],
   "upright": "Giving and receiving in balance. Share what you have.",
-  "reversed": "Strings attached, or debts that feel uneven.",
   "note": "A merchant weighs data on a balanced scale and drops glowing coins.",
   "seen": [
    "A merchant of light holds balanced scales in one hand and drops coins with the other: giving and receiving in balance.",
@@ -2020,7 +1950,6 @@ window.CARDS = [
    "long-term growth"
   ],
   "upright": "Stop and check your progress. The harvest takes time.",
-  "reversed": "Impatience, or effort that isn't paying off.",
   "note": "Coins grow like fruit on a vine of copper cables.",
   "seen": [
    "A young man of light leans on his hoe and studies the vine: stop and check your progress.",
@@ -2048,7 +1977,6 @@ window.CARDS = [
    "skill"
   ],
   "upright": "Practice and focused work. Skill built one piece at a time.",
-  "reversed": "Perfectionism, or work done without heart.",
   "note": "A craftsman engraves circuits into each coin by hand.",
   "seen": [
    "A craftsman of light hammers a pattern into a coin at his workbench: practice and focused work.",
@@ -2076,7 +2004,6 @@ window.CARDS = [
    "self-reliance"
   ],
   "upright": "Enjoying what you have built yourself.",
-  "reversed": "Overwork, or comfort that hides loneliness.",
   "note": "A hooded falcon, a garden of cable vines, and a little brass snail.",
   "seen": [
    "A woman of light in a golden gown stands alone in her rich garden: enjoying what she has built herself.",
@@ -2104,7 +2031,6 @@ window.CARDS = [
    "lasting wealth"
   ],
   "upright": "Long-term security and something to pass on.",
-  "reversed": "Family conflict, or wealth without meaning.",
   "note": "Ten coins linked like a family tree drawn as a circuit board.",
   "seen": [
    "Three generations under one stone arch: grandfather, a couple and a child. Long-term security and something to pass on.",
@@ -2132,7 +2058,6 @@ window.CARDS = [
    "new skills"
   ],
   "upright": "A student of the real world. Learn something useful.",
-  "reversed": "Procrastination, or plans that stay on paper.",
   "note": "The empty clothes study a single glowing coin above a plowed field.",
   "seen": [
    "Empty green clothes stand in a meadow, a glowing coin floating at the hand: a student studying something real and useful.",
@@ -2159,7 +2084,6 @@ window.CARDS = [
    "reliability"
   ],
   "upright": "Slow and steady. Show up every day and it adds up.",
-  "reversed": "Boredom, or being stuck in a rut.",
   "note": "The only knight who stands still: four hooves on the ground.",
   "seen": [
    "An empty suit of armour on a still black horse in a plowed field: slow and steady, showing up every day.",
@@ -2187,7 +2111,6 @@ window.CARDS = [
    "abundance"
   ],
   "upright": "Practical care and a home that feeds everyone.",
-  "reversed": "Neglecting yourself while caring for everything else.",
   "note": "A brass rabbit hides in the garden under her rose arch.",
   "seen": [
    "A veiled, empty robe in red and green sits on a stone throne under an arch of roses: practical care and a home that feeds everyone.",
@@ -2215,7 +2138,6 @@ window.CARDS = [
    "leadership"
   ],
   "upright": "Success built to last, and the generosity to share it.",
-  "reversed": "Greed, stubbornness, or worth measured only in money.",
   "note": "His robe and garden are full of the cable vine that started in the Seven.",
   "seen": [
    "An empty black robe embroidered with grapes and vines on a throne guarded by bulls: success built to last.",

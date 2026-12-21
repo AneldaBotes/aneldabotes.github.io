@@ -53,9 +53,9 @@
 
   // ---------- reading ----------
   function startReading() {
-    const sp = SPREADS[spread], allowRev = $("#reversals").checked;
+    const sp = SPREADS[spread];
     const drawn = shuffled(CARDS).slice(0, sp.positions.length).map((card, i) => ({
-      card, pos: sp.positions[i], reversed: allowRev && rand() < 0.35, area: sp.areas ? sp.areas[i] : null,
+      card, pos: sp.positions[i], area: sp.areas ? sp.areas[i] : null,
     }));
     const q = $("#question").value.trim();
     $("#asked").textContent = q ? `“${q}”` : "";
@@ -70,23 +70,23 @@
       slot.appendChild(el("label", null, d.pos));
       const btn = el("button", "card"); btn.setAttribute("aria-label", `Reveal card: ${d.pos}`);
       const inner = el("div", "inner"); inner.appendChild(el("div", "back"));
-      const face = el("div", "face" + (d.reversed ? " rev" : ""));
+      const face = el("div", "face");
       const img = cardImg(d.card); img.loading = "eager";
       img.addEventListener("missing", () => face.appendChild(el("div", "missing", `${d.card.name}<br><small>image coming soon</small>`)));
       face.appendChild(img); inner.appendChild(face); btn.appendChild(inner); slot.appendChild(btn);
-      slot.appendChild(el("div", "cname", d.card.name + (d.reversed ? " <em style='color:var(--violet)'>(reversed)</em>" : "")));
+      slot.appendChild(el("div", "cname", d.card.name));
       table.appendChild(slot);
 
       // result entry, placed in position order but hidden until revealed
       const res = el("article", "res"); res.hidden = true;
-      const thumb = cardImg(d.card, d.reversed ? "rev" : ""); thumb.addEventListener("click", () => openDetail(d.card, d.reversed, d.pos));
+      const thumb = cardImg(d.card); thumb.addEventListener("click", () => openDetail(d.card, d.pos));
       const txt = el("div");
       txt.innerHTML = `<div class="pos">${d.pos}</div>
-        <h3>${d.card.name}${d.reversed ? "<span>reversed</span>" : ""}</h3>
+        <h3>${d.card.name}</h3>
         <div class="kw">${d.card.keywords.join(" · ")}</div>
-        <p>${d.reversed ? d.card.reversed : d.card.upright}</p>`;
+        <p>${d.card.upright}</p>`;
       const more = el("button", "more", "Look closer: the symbols in this card →");
-      more.addEventListener("click", () => openDetail(d.card, d.reversed, d.pos));
+      more.addEventListener("click", () => openDetail(d.card, d.pos));
       txt.appendChild(more);
       res.append(thumb, txt); results.appendChild(res);
 
@@ -95,7 +95,7 @@
           btn.classList.add("flipped"); btn.setAttribute("aria-label", `${d.card.name}: open meaning`);
           setTimeout(() => { res.hidden = false; }, 500);
           if (++revealed === drawn.length) $("#hint").textContent = "Tap a card for its full meaning.";
-        } else openDetail(d.card, d.reversed, d.pos);
+        } else openDetail(d.card, d.pos);
       });
     });
     go("reading");
@@ -103,17 +103,14 @@
 
   // ---------- detail ----------
   const dlg = $("#detail");
-  function openDetail(c, reversed = false, pos = "") {
+  function openDetail(c, pos = "") {
     const img = $("#dImg"); img.onerror = () => { img.onerror = null; img.src = BACK; };
-    img.src = c.image; img.alt = c.name; img.classList.toggle("rev", reversed);
+    img.src = c.image; img.alt = c.name;
     $("#dNum").textContent = subtitle(c);
     $("#dName").textContent = c.name;
-    $("#dPos").textContent = [pos, reversed ? "reversed" : ""].filter(Boolean).join(" · ");
+    $("#dPos").textContent = pos;
     $("#dKw").textContent = c.keywords.join(" · ");
-    $("#dMainH").textContent = reversed ? "Reversed" : "Upright";
-    $("#dMain").textContent = reversed ? c.reversed : c.upright;
-    $("#dOtherH").textContent = reversed ? "Upright" : "Reversed";
-    $("#dOther").textContent = reversed ? c.upright : c.reversed;
+    $("#dMain").textContent = c.upright;
     $("#dNote").textContent = c.note;
     fillList("#dSeen", c.seen);
     fillList("#dHidden", c.hidden);

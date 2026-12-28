@@ -15,3 +15,73 @@
 .bg-canvas.is-hidden {
   opacity: 0;
 }
+
+/* ---------- entrance: warp back into the stars ----------
+   Plays once each time the page loads and takes about a second.
+   To remove it, delete everything from here down. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* deep space, hiding the page until the warp ends */
+  html::before,
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  html::before {
+    z-index: 11;
+    background: #02020a;
+    animation: warp-dark 0.95s linear;
+  }
+
+  /* star streaks rushing past, in two layers */
+  body::before,
+  body::after { z-index: 12; }
+  body::before {
+    background:
+      repeating-conic-gradient(from 4deg, transparent 0 10.6deg, #2fe6ff 10.8deg 11.2deg, transparent 11.4deg 17deg),
+      repeating-conic-gradient(from 1deg, transparent 0 21deg, #ffffff 21.1deg 21.4deg, transparent 21.5deg 31deg);
+    -webkit-mask-image: repeating-radial-gradient(circle, transparent 0 3vmax, #000 8vmax, transparent 9vmax 13vmax);
+    mask-image: repeating-radial-gradient(circle, transparent 0 3vmax, #000 8vmax, transparent 9vmax 13vmax);
+    animation: warp-streaks 0.95s cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  body::after {
+    background:
+      repeating-conic-gradient(from 9deg, transparent 0 15deg, #d23cff 15.2deg 15.6deg, transparent 15.8deg 23deg),
+      repeating-conic-gradient(from 13deg, transparent 0 8deg, #3a5bff 8.2deg 8.6deg, transparent 8.8deg 13deg);
+    -webkit-mask-image: repeating-radial-gradient(circle, transparent 0 7vmax, #000 14vmax, transparent 15vmax 18vmax);
+    mask-image: repeating-radial-gradient(circle, transparent 0 7vmax, #000 14vmax, transparent 15vmax 18vmax);
+    animation: warp-streaks 0.95s cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  /* the title flies in from far away */
+  h1 {
+    transform-origin: 0 50%;
+    animation: warp-title 0.95s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  /* wait for the password box to go away before starting */
+  html:has(#lg-style)::before,
+  html:has(#lg-style) body::before,
+  html:has(#lg-style) body::after,
+  html:has(#lg-style) h1 { animation-play-state: paused; }
+}
+
+@keyframes warp-dark {
+  0%, 45% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+@keyframes warp-streaks {
+  0%   { opacity: 0;   transform: scale(1); }
+  12%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0;   transform: scale(7); }
+}
+@keyframes warp-title {
+  0%, 45% { transform: scale(0.3); }
+  100%    { transform: none; }
+}

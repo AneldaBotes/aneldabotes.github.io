@@ -220,3 +220,64 @@ body::after {
   translate: 3px 3px;
   box-shadow: 0 0 0 #000000;
 }
+
+/* ---------- entrance: the sun rises ----------
+   Plays once each time the page loads and takes about a second.
+   To remove it, delete everything from here down. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* night sky, fading away behind everything */
+  html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #0d0630 0%, #2b0f5c 45%, #7a1f78 80%, #c23b7a 100%);
+    opacity: 0;
+    animation: night-fade 0.95s ease-in;
+  }
+
+  /* the sun climbs out from behind the taskbar */
+  body::before { animation: sun-rise 0.95s cubic-bezier(0.2, 0.8, 0.3, 1); }
+
+  /* clouds are dim until daylight (and keep drifting) */
+  body::after { animation: cloud-drift 90s linear infinite, cloud-light 0.95s ease-in; }
+
+  /* the cat and the portrait start as silhouettes */
+  .pet-canvas,
+  .self-portrait { animation: dawn-light 0.95s ease-in; }
+
+  /* the window arrives once the sun is up */
+  #about.os-window { animation: about-arrive 0.95s ease-out; }
+
+  /* wait for the password box to go away before starting */
+  html:has(#lg-style)::before,
+  html:has(#lg-style) body::before,
+  html:has(#lg-style) body::after,
+  html:has(#lg-style) .pet-canvas,
+  html:has(#lg-style) .self-portrait,
+  html:has(#lg-style) #about.os-window { animation-play-state: paused; }
+}
+
+@keyframes night-fade {
+  0%, 15% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+@keyframes sun-rise {
+  0%        { translate: -50% 175px; }
+  75%, 100% { translate: -50% 0; }
+}
+@keyframes cloud-light {
+  0%, 15% { opacity: 0.25; }
+  100%    { opacity: 1; }
+}
+@keyframes dawn-light {
+  0%, 25% { filter: brightness(0.12); }
+  100%    { filter: brightness(1); }
+}
+@keyframes about-arrive {
+  0%, 58% { opacity: 0; transform: translateY(24px); }
+  100%    { opacity: 1; transform: none; }
+}

@@ -728,7 +728,7 @@ body.deck-page::after {
   0%, 92%, 100% { transform: none; text-shadow: 2px 0 rgba(255, 43, 214, 0.55), -2px 0 rgba(0, 240, 255, 0.55); }
   93% { transform: translateX(-3px) skewX(-6deg); text-shadow: 5px 0 var(--neon-pink), -5px 0 var(--neon-cyan); }
   94% { transform: translateX(3px); text-shadow: -4px 0 var(--neon-pink), 4px 0 var(--neon-cyan); }
-  95% { transform: none; }
+  95% { transform: none; clip-path: none; }
   96% { clip-path: inset(40% 0 30% 0); transform: translateX(6px); }
   97% { clip-path: none; transform: none; }
 }
@@ -980,4 +980,49 @@ body.deck-page::after {
 
 @media (prefers-reduced-motion: reduce) {
   .deck-title h1, .clock-big, .deck .font-sample { animation: none; }
+}
+
+/* ---------- entrance: the control deck powers on ----------
+   Plays once each time the page loads and takes about a second.
+   To remove it, delete everything from here down. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* panels flicker on one after another */
+  .deck > * { animation: panel-on 0.4s linear 0.55s backwards; }
+  .deck > :nth-child(3) { animation-delay: 0.36s; }
+  .deck > :nth-child(4) { animation-delay: 0.46s; }
+
+  /* first the green title bar charges up from left to right */
+  .deck > .deck-title { animation: bar-charge 0.32s ease-out backwards; }
+
+  /* then the neon strips light in order */
+  .deck > .stripe { animation: none; }
+  .stripe span {
+    transform-origin: left;
+    animation: tube-on 0.12s linear 0.45s backwards;
+  }
+  .stripe span:nth-child(1) { animation-delay: 0.20s; }
+  .stripe span:nth-child(2) { animation-delay: 0.26s; }
+  .stripe span:nth-child(3) { animation-delay: 0.32s; }
+  .stripe span:nth-child(4) { animation-delay: 0.38s; }
+
+  /* wait for the password box to go away before starting */
+  html:has(#lg-style) .deck > *,
+  html:has(#lg-style) .stripe span { animation-play-state: paused; }
+}
+
+@keyframes bar-charge {
+  0%   { clip-path: inset(-50px 100% -50px -50px); }
+  100% { clip-path: inset(-50px -50px -50px -50px); }
+}
+@keyframes tube-on {
+  0%   { transform: scaleX(0); }
+  100% { transform: none; }
+}
+@keyframes panel-on {
+  0%        { opacity: 0; }
+  20%, 35%  { opacity: 0.55; }
+  36%, 50%  { opacity: 0.12; }
+  100%      { opacity: 1; }
 }

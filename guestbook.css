@@ -134,3 +134,75 @@
 .guestbook-nokia .nokia-spin {
   width: 70px;
 }
+
+/* ---------- entrance: the window pops open, Windows 98 style ----------
+   Plays once each time the page loads and takes about a second.
+   To remove it, delete everything from here down. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* an empty window frame jumps up from the Guestbook tab */
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 7;
+    box-sizing: border-box;
+    pointer-events: none;
+    border: 4px solid #ff1ab3;
+    background: linear-gradient(#ff1ab3 0 34px, rgba(0, 0, 51, 0.6) 34px);
+    opacity: 0;
+    --tab-x: 390px;
+    --win-top: 40px;
+    animation: frame-zoom 0.42s steps(7);
+  }
+
+  /* then the real window snaps in, and its contents load */
+  #guestbook { animation: window-snap 0.42s linear; }
+  #guestbook .os-body > * { animation: guest-load 0.3s steps(3) 0.55s backwards; }
+
+  /* the phone, stars and heart switch on last */
+  .guestbook-nokia  { animation: guest-load 0.2s steps(2) 0.5s backwards; }
+  .guestbook-rating { animation: guest-load 0.2s steps(2) 0.62s backwards; }
+  .guestbook-heart  { animation: guest-load 0.2s steps(2) 0.74s backwards; }
+
+  /* wait for the password box to go away before starting */
+  html:has(#lg-style) body::before,
+  html:has(#lg-style) #guestbook,
+  html:has(#lg-style) #guestbook .os-body > *,
+  html:has(#lg-style) .guestbook-nokia,
+  html:has(#lg-style) .guestbook-rating,
+  html:has(#lg-style) .guestbook-heart { animation-play-state: paused; }
+}
+
+/* phones: the Guestbook tab is on the right, and the window sits lower */
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  body::before {
+    --tab-x: calc(100vw - 85px);
+    --win-top: 96px;
+  }
+}
+
+@keyframes frame-zoom {
+  0% {
+    opacity: 1;
+    left: var(--tab-x);
+    top: calc(100vh - 90px);
+    width: 80px;
+    height: 40px;
+  }
+  100% {
+    opacity: 1;
+    left: max(16px, calc(50vw - 320px));
+    top: var(--win-top);
+    width: min(640px, calc(100vw - 32px));
+    height: calc(100vh - var(--win-top) - 60px);
+  }
+}
+@keyframes window-snap {
+  0%, 99% { opacity: 0; }
+  100%    { opacity: 1; }
+}
+@keyframes guest-load {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}

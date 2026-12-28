@@ -66,7 +66,7 @@
   }
   .lg-body { display: flex; gap: 14px; padding: 16px 12px 10px; }
   .lg-icon { flex: 0 0 48px; image-rendering: pixelated; }
-  .lg-main { flex: 1; }
+  .lg-main { flex: 1; min-width: 0; }   /* min-width 0 = never wider than the window */
   .lg-main { display: flex; flex-direction: column; justify-content: center; }
   #lg-screen .lg-main p {
     margin: 0 0 14px; line-height: 1.35; color: #000 !important;
@@ -78,7 +78,7 @@
   .lg-row { display: flex; align-items: center; margin-bottom: 8px; }
   .lg-row label { width: 84px; }
   .lg-row input {
-    flex: 1; height: 22px; padding: 2px 4px;
+    flex: 1; min-width: 0; height: 22px; padding: 2px 4px;
     font: 13px Tahoma, sans-serif; background: #fff;
     border: 2px solid; border-color: #808080 #fff #fff #808080;
     box-shadow: inset 1px 1px #000; outline: none;
@@ -112,8 +112,15 @@
     border: 2px solid; border-color: #808080 #fff #fff #808080; background: #fff;
     display: flex; gap: 2px; overflow: hidden;
   }
-  .lg-progress span { width: 10px; flex: 0 0 10px; background: #ff1ab3; }
+  /* 26 blocks + 25 gaps always fit the bar, whatever its width */
+  .lg-progress span { flex: 0 0 calc((100% - 50px) / 26); max-width: 10px; background: #ff1ab3; }
   .lg-wide { min-width: 110px; }
+
+  /* phones: 16px text stops iPhones zooming in when the box is tapped */
+  @media (max-width: 700px) {
+    .lg-row label { width: 70px; }
+    .lg-row input { font-size: 16px; height: 30px; }
+  }
 
   /* imposter virus screen */
   #lg-virus {

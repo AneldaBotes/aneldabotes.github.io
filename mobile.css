@@ -62,14 +62,35 @@ body {
     font-size: 1.3rem;
   }
 
-  /* taskbar: soft fade on the right edge says "there's more" */
+  /* taskbar: all five buttons share the width, so nothing hides
+     off the edge (it still swipes if someone uses huge text) */
   .taskbar {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+    gap: clamp(3px, 1.3vw, 8px);
+    padding: 0 clamp(4px, 1.6vw, 8px);
   }
 
   .taskbar::after {
-    flex-basis: 26px;               /* last tab can scroll clear of the fade */
+    display: none;
+  }
+
+  .taskbar .start-button,
+  .taskbar .taskbar-tab {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 clamp(1px, 1.1vw, 10px);
+  }
+
+  .taskbar .start-button {
+    font-size: clamp(0.5rem, 2.4vw, 0.65rem);
+  }
+
+  .taskbar .taskbar-tab {
+    font-size: clamp(0.85rem, 4.5vw, 1.1rem);
+    letter-spacing: 0;
   }
 
   /* --- foyer: keep the :) / :( switch off the title --- */

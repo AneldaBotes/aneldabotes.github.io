@@ -19,6 +19,19 @@
   }
   .tt-bait:hover { opacity: 1; color: #ff1ab3; }
 
+  /* phones: sits in the page inside the About window, just above the zodiac box */
+  .tt-bait.tt-bait-phone {
+    position: relative;
+    display: block;
+    width: max-content;
+    margin: -24px 0 -14px;
+    padding: 8px 0;
+    font-size: 1.05rem;
+    color: #7a005c;
+    opacity: 1;
+    z-index: auto;
+  }
+
   .tt-overlay {
     position: fixed;
     inset: 0;
@@ -180,7 +193,20 @@
   document.body.appendChild(bait);
 
   // sits to the left of the portrait, about halfway down
+  // (on phones the cat is in that spot, so it goes inside the window instead)
+  var phone = window.matchMedia('(max-width: 700px)');
+  var zodiac = document.getElementById('zodiacBox');
   function placeBait() {
+    if (phone.matches && zodiac) {
+      bait.classList.add('tt-bait-phone');
+      bait.style.position = bait.style.top = bait.style.left = '';
+      if (zodiac.previousElementSibling !== bait) zodiac.before(bait);
+      return;
+    }
+    if (bait.classList.contains('tt-bait-phone')) {
+      bait.classList.remove('tt-bait-phone');
+      document.body.appendChild(bait);
+    }
     var r = portrait.getBoundingClientRect();
     var isFixed = getComputedStyle(portrait).position === 'fixed';
     bait.style.position = isFixed ? 'fixed' : 'absolute';

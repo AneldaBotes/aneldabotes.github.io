@@ -387,3 +387,60 @@
   box-shadow: 0 0 10px rgba(255, 43, 214, 0.7), inset 0 0 8px rgba(255, 43, 214, 0.35);
   text-shadow: 0 0 6px #ff2bd6;
 }
+
+/* ---------- entrance: lights out, sign flickers on, room wakes up ----------
+   Plays once each time the page loads and takes just under a second.
+   To remove it, delete everything from here down. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* the dark: covers the page but never blocks a tap */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #050209;
+    pointer-events: none;
+    opacity: 0;
+    animation: lights-out 0.95s linear;
+  }
+
+  /* the sign shines through the dark, then goes back to normal */
+  .neon-sign {
+    position: relative;
+    animation: neon-hum 4s ease-in-out infinite, sign-lift 0.95s linear;
+  }
+
+  .neon-top    { animation: sign-on-top 0.95s linear; }
+  .neon-bottom { animation: sign-on-bottom 0.95s linear; }
+
+  /* wait for the password box to go away before starting */
+  html:has(#lg-style) body::after,
+  html:has(#lg-style) .neon-sign,
+  html:has(#lg-style) .neon-top,
+  html:has(#lg-style) .neon-bottom {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes lights-out {
+  0%, 62% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+@keyframes sign-lift {
+  0%, 100% { z-index: 61; }
+}
+
+@keyframes sign-on-top {
+  0%, 22%   { opacity: 0; }
+  23%, 28%  { opacity: 0.8; }
+  29%, 40%  { opacity: 0.08; }
+  41%, 100% { opacity: 1; }
+}
+
+@keyframes sign-on-bottom {
+  0%, 52%   { opacity: 0; }
+  53%, 100% { opacity: 1; }
+}
